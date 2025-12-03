@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://cosbhkv8sxpvv"]
+
+[ext_resource type="Script" uid="uid://dvuepk68hep43" path="res://scenes/world_machine.gd" id="1_s4u2l"]
+[ext_resource type="PackedScene" uid="uid://ctqxugnvwtalr" path="res://rooms/debug.tscn" id="2_mmy1v"]
+[ext_resource type="PackedScene" uid="uid://c4tj1bde3nhrh" path="res://ui/ui.tscn" id="3_ap6yh"]
+
+[node name="WorldMachine" type="Node2D" node_paths=PackedStringArray("ui")]
+script = ExtResource("1_s4u2l")
+ui = NodePath("UI")
+initial_room_scene = ExtResource("2_mmy1v")
+
+[node name="UI" parent="." instance=ExtResource("3_ap6yh")]

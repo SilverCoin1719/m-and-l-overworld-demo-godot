@@ -1,0 +1,126 @@
+[gd_scene load_steps=11 format=3 uid="uid://c4tj1bde3nhrh"]
+
+[ext_resource type="Script" uid="uid://0dmwhlo7hhch" path="res://ui/ui.gd" id="1_fyqef"]
+[ext_resource type="Texture2D" uid="uid://bsckjce5hyc4d" path="res://actors/character/sprites/ability_icons.tres" id="2_m6e0p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ibotj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_27fn8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nltto"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5ude"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y4yjw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m6e0p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fyqef"]
+
+[sub_resource type="Theme" id="Theme_mmy1v"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 0, 1)
+Button/colors/font_hover_color = Color(1, 1, 0, 1)
+Button/font_sizes/font_size = 8
+Button/styles/disabled = SubResource("StyleBoxEmpty_ibotj")
+Button/styles/focus = SubResource("StyleBoxEmpty_27fn8")
+Button/styles/hover = SubResource("StyleBoxEmpty_nltto")
+Button/styles/normal = SubResource("StyleBoxEmpty_n5ude")
+Button/styles/pressed = SubResource("StyleBoxEmpty_y4yjw")
+FlatButton/colors/font_color = Color(1, 1, 1, 1)
+FlatButton/colors/font_hover_color = Color(1, 1, 0, 1)
+FlatButton/styles/focus = SubResource("StyleBoxEmpty_m6e0p")
+FlatButton/styles/pressed = SubResource("StyleBoxEmpty_fyqef")
+
+[node name="UI" type="CanvasLayer" node_paths=PackedStringArray("menu", "menu_last_focused")]
+script = ExtResource("1_fyqef")
+menu = NodePath("Control/Menu")
+menu_last_focused = NodePath("Control/Menu/MenuMat/Options/Info")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_mmy1v")
+
+[node name="Menu" type="PanelContainer" parent="Control"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 42.0
+offset_bottom = 76.0
+
+[node name="MenuMat" type="MarginContainer" parent="Control/Menu"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Options" type="VBoxContainer" parent="Control/Menu/MenuMat"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Info" type="Button" parent="Control/Menu/MenuMat/Options"]
+layout_mode = 2
+action_mode = 0
+button_mask = 0
+text = "Info"
+flat = true
+
+[node name="Item" type="Button" parent="Control/Menu/MenuMat/Options"]
+layout_mode = 2
+action_mode = 0
+button_mask = 0
+text = "Item"
+flat = true
+
+[node name="Stat" type="Button" parent="Control/Menu/MenuMat/Options"]
+layout_mode = 2
+action_mode = 0
+button_mask = 0
+text = "Stat"
+flat = true
+
+[node name="AbilitySelector" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 143.0
+offset_top = -2.0
+offset_right = 195.0
+offset_bottom = 38.0
+grow_horizontal = 0
+
+[node name="Left" type="Label" parent="Control/AbilitySelector"]
+layout_mode = 2
+text = "<"
+
+[node name="TextureRect" type="TextureRect" parent="Control/AbilitySelector"]
+layout_mode = 2
+texture = ExtResource("2_m6e0p")
+stretch_mode = 5
+
+[node name="Right" type="Label" parent="Control/AbilitySelector"]
+layout_mode = 2
+text = ">"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 155.0
+offset_top = 75.0
+offset_right = 195.0
+offset_bottom = 115.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8

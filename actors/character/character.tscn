@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://clryv87a1mgvi"]
+
+[ext_resource type="Script" uid="uid://bvn14r0mxn1h7" path="res://actors/character/character.gd" id="1_pjt0s"]
+[ext_resource type="Script" uid="uid://dvt4oema127bb" path="res://actors/character/input_manager.gd" id="3_px5sl"]
+[ext_resource type="Script" uid="uid://bnnu7ng1qajju" path="res://actors/collision.gd" id="4_px5sl"]
+[ext_resource type="Texture2D" uid="uid://nqbrwpnxvj0w" path="res://actors/character/sprites/PLACEHOLDER_mario.png" id="4_wfnr8"]
+
+[sub_resource type="Gradient" id="Gradient_5xc7c"]
+offsets = PackedFloat32Array(0.33333334, 0.88)
+colors = PackedColorArray(0, 0, 0, 0.70980394, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_of626"]
+gradient = SubResource("Gradient_5xc7c")
+width = 20
+height = 10
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5140187, 0)
+
+[node name="Character" type="Node2D" node_paths=PackedStringArray("input", "camera_center", "collision", "shadow")]
+script = ExtResource("1_pjt0s")
+input = NodePath("InputManager")
+camera_center = NodePath("CameraCenter")
+collision = NodePath("Collision")
+shadow = NodePath("Shadow")
+
+[node name="InputManager" type="Node" parent="."]
+script = ExtResource("3_px5sl")
+
+[node name="Collision" type="Node" parent="." node_paths=PackedStringArray("actor")]
+script = ExtResource("4_px5sl")
+actor = NodePath("..")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_of626")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+texture = ExtResource("4_wfnr8")
+
+[node name="CameraCenter" type="Marker2D" parent="."]
+position = Vector2(0, -12)
