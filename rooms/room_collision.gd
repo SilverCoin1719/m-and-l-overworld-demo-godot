@@ -13,8 +13,9 @@ func get_tile_stack_at(pos: Vector2) -> Array[RoomTile]:
 	return tile_stack
 
 ## Gets the nearest tile below the position, including the center layer.
-func get_nearest_tile_below(world_pos: Vector2, center_layer: int) -> RoomTile:
+func get_nearest_tile_below(world_pos: Vector2, z_pos: float) -> RoomTile:
 	var tile_stack: Array[RoomTile] = get_tile_stack_at(world_pos)
+	var center_layer: int = z_pos / 16
 	
 	if center_layer < 0:
 		return RoomTile.new(null, 0)
@@ -29,8 +30,9 @@ func get_nearest_tile_below(world_pos: Vector2, center_layer: int) -> RoomTile:
 	return RoomTile.new(null, 0)
 
 ## Gets the nearest tile above the position, not including the center layer.
-func get_nearest_tile_above(world_pos: Vector2, center_layer: int) -> RoomTile:
+func get_nearest_tile_above(world_pos: Vector2, z_pos: float) -> RoomTile:
 	var tile_stack: Array[RoomTile] = get_tile_stack_at(world_pos)
+	var center_layer: int = z_pos / 16
 	
 	if center_layer < 0:
 		return RoomTile.new(null, 0)

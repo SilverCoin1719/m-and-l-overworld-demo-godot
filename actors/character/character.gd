@@ -19,14 +19,14 @@ func _physics_tick() -> void:
 	if WorldMachine.menu_is_open:
 		return
 	
-	if z_position > collision.get_floor_height():
+	if not collision.check_floor(0):
 		velocity.z = max(velocity.z - 0.5, -7)
 	
-	if z_position + velocity.z <= collision.get_floor_height():
+	if collision.check_floor(velocity.z):
 		velocity.z = 0
 		z_position = collision.get_floor_height()
 
-	if Input.is_action_just_pressed(&"jump") and z_position == collision.get_floor_height():
+	if Input.is_action_just_pressed(&"jump"): # and z_position == collision.get_floor_height():
 		velocity.z = jump_power
 	
 	if Input.is_action_pressed(&"run"):
